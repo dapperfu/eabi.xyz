@@ -1,0 +1,30 @@
+# Static document root. Serve HTML only; refuse version-control metadata.
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+
+# /.git, /.git/, and anything inside it (config, HEAD, objects, …).
+# Bound the match so /.github is not treated as /.git.
+RedirectMatch 403 (?i)(?:^|/)\.git(?:/|$)
+
+<IfModule mod_authz_core.c>
+    # Dotfiles such as .htaccess, .gitignore, and .nojekyll.
+    <FilesMatch "^\.">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Site root and directory URLs may resolve through DirectoryIndex.
+    RewriteRule ^$ - [L]
+    RewriteRule /$ - [L]
+
+    # HTML documents.
+    RewriteRule \.html$ - [L,NC]
+
+    # Any other real file (markdown, data, unknown types).
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^ - [F,L]
+</IfModule>
