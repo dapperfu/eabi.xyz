@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>srs bsns — eabi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:SOFT,WONK,opsz,wght@0..100,0..1,9..144,100..900&display=swap" rel="stylesheet">
+<style>
+body{font:17px/1.65 system-ui,sans-serif;color:#e8edf3;background:#101820;margin:0}
+main{max-width:1000px;margin:auto;padding:48px 24px}
+h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.12;color:#ffcb55;margin:.15rem 0 .3rem}
+h1 em{font-style:italic}
+h2{margin-top:2.2rem;margin-bottom:.4rem;color:#ffcb55;border-bottom:1px solid #45515d;padding-bottom:.4rem}
+p{margin:.45rem 0}
+ul,ol{margin:.25rem 0 .1rem;padding-left:1.15rem}
+li{margin:.16rem 0}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+td,th{padding:12px;text-align:left;border-bottom:1px solid #40505d;vertical-align:top}
+th{background:#263645}
+tr:nth-child(even){background:#192630}
+.table-scroll{overflow-x:auto}
+a{color:#91c8ff}
+.lede{margin:0 0 1rem;font-size:clamp(1.15rem,2.4vw,1.4rem);line-height:1.35;color:#d7e0ea}
+.brand{font-family:Fraunces,"EB Garamond","Gentium Plus","Iowan Old Style",Palatino,Georgia,serif;font-optical-sizing:none;font-variation-settings:"opsz" 144,"SOFT" 40,"WONK" 1;font-weight:650;letter-spacing:-.03em}
+.site-bar{position:sticky;top:0;z-index:2;background:#101820;border-bottom:1px solid #45515d}
+.site-bar-inner{max-width:1000px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.site-bar nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+.site-bar a{color:#d7e0ea;text-decoration:none;font-weight:550}
+.site-bar a[aria-current="page"]{color:#ffcb55}
+.site-bar a.brand{font-size:1.35rem;color:#ffcb55}
+.note{margin-top:1.6rem;color:#b7c3d0;font-size:.95rem}
+@media print{body{background:white;color:black}h1,h2,a{color:black}th,tr:nth-child(even){background:#eee}td,th{border-color:#aaa}.site-bar{position:static}main{padding:0}}
+</style>
+</head>
+<body>
+<header class="site-bar">
+<div class="site-bar-inner">
+<a class="brand" href="index.html">eabi</a>
+<nav aria-label="Pages">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="agentic.html">Agentic engineering</a>
+<a href="dictionary.html">Dictionary</a>
+</nav>
+</div>
+</header>
+<main>
+<h1><em>srs bsns</em></h1>
+<p class="lede">Agentic coding for requirements-driven engineers, including those in functional safety.</p>
+<p><span class="brand">eabi</span> specializes in agentic coding for engineers. The focus is functional safety and requirements-driven work: the intent is written down, a person owns the result, and the tool is assigned a job.</p>
+
+<h2>Who it is for</h2>
+<p>Engineers. Managers who used to be engineers. People who still open the diff.</p>
+<p>This is the wrong page if you will not read the change. It is also the wrong page if you wanted a training catalog, a bake-off with a winner, a prompt book, or a productivity percentage.</p>
+
+<h2>The practice</h2>
+<ul>
+<li>Write it down.</li>
+<li>A person owns what the model did.</li>
+<li>Fit the tool to the work.</li>
+<li>Leave judgment with the team.</li>
+</ul>
+<p>Leverage is a shorter path from a written intent to a reviewed change. More code is a cost. A bigger diff is a cost.</p>
+<p>On a software team, FAFOE is three moves. The tool explores. You read the diff. You write the practice down.</p>
+
+<h2>The failure mode</h2>
+<p>An agent nobody owns is an unassigned defect.</p>
+<p>The programmer supplies the vibes. The model supplies the code. Neither can say why it works. Verification stays optional until it gets expensive.</p>
+
+<h2>ChatGPT</h2>
+<p>ChatGPT is best at resource manuals, and at the plan you hand to Cursor. It can name the thing correctly, draft the spec, and write the note another person has to read. That job ends when a person files the words. The spec is a file. A paste from a chat is a rumor, and a paragraph in the chat is not a change: if it produced a file, a person puts that file in the tree.</p>
+
+<h2>Cursor</h2>
+<p>Cursor is the sounding board, and it implements what you can describe in English. It sits on the branch with you, files open and tests in reach, which makes it the closest thing here to pair programming. You stay until the diff is one you can defend. Then close the panel and open the change. The transcript is not the diff.</p>
+
+<h2>Claude</h2>
+<p>Claude is a barrel of monkeys. It will get the work done. The cost lands on an ISO 26262 certification: a change you cannot trace, a requirement nobody filed, and an evidence trail that will not survive the assessment. Its job is a bounded task with a written spec, a branch, a merge request, and a person on the other side. The token meter is a budget. Plan the task so that when the tokens stop, the work can stop.</p>
+
+<h2>Fit the tool</h2>
+<div class="table-scroll">
+<table>
+<thead>
+<tr><th>Work</th><th>ChatGPT</th><th>Cursor</th><th>Claude</th><th>A person</th></tr>
+</thead>
+<tbody>
+<tr><td>Clarify</td><td>Yes</td><td>—</td><td>—</td><td>Owns it</td></tr>
+<tr><td>Spec</td><td>Drafts</td><td>—</td><td>—</td><td>Files it</td></tr>
+<tr><td>Implement</td><td>—</td><td>Yes</td><td>If bounded</td><td>Reads it</td></tr>
+<tr><td>Second pass</td><td>—</td><td>—</td><td>Yes</td><td>Picks</td></tr>
+<tr><td>Explain a mess</td><td>Yes</td><td>In the files</td><td>—</td><td>Decides</td></tr>
+<tr><td>Review</td><td>—</td><td>—</td><td>—</td><td>Always</td></tr>
+</tbody>
+</table>
+</div>
+<p>A dash is an answer. Review stays with a person.</p>
+<p>ChatGPT’s useful output becomes a file. That file is what Cursor or Claude may implement. The chat stays the chat.</p>
+
+<h2>Roles on one change</h2>
+<ul>
+<li><strong>Author of the intent.</strong> A person.</li>
+<li><strong>Tool assigned.</strong> One job.</li>
+<li><strong>Reviewer.</strong> A person, later.</li>
+<li><strong>Owner of the result.</strong> Always a person.</li>
+</ul>
+<p>The owner writes the spec. ChatGPT may draft it. The owner edits it before anyone implements. You own the patch the way you own a contractor’s.</p>
+<p>The reviewer can explain the diff with the tool closed. Cursor’s chat does not count. Claude’s merge request is a request. If you cannot explain it, it does not merge.</p>
+<p>Judgment, ownership, production access, unbounded work, and the practice itself stay with a person. So does anything expensive to be wrong about and slow to notice. The tool does not get to edit the page that constrains the tool.</p>
+
+<h2>What it may touch</h2>
+<div class="table-scroll">
+<table>
+<thead>
+<tr><th>May</th><th>May not</th></tr>
+</thead>
+<tbody>
+<tr><td>Tests</td><td>Secrets</td></tr>
+<tr><td>Docs</td><td>Auth</td></tr>
+<tr><td>A named module</td><td>The release</td></tr>
+<tr><td>A spike branch</td><td>“Make the architecture better”</td></tr>
+</tbody>
+</table>
+</div>
+<p>Write both lists down. The deny list will get longer. That is the practice working.</p>
+
+<h2>The loop</h2>
+<ol>
+<li>A person writes the intent.</li>
+<li>A person assigns the tool.</li>
+<li>The tool makes the change.</li>
+<li>A person reads the diff.</li>
+<li>Merge, or send it back.</li>
+</ol>
+<p>No step is named “the agent decided.” Send it back is a normal outcome.</p>
+<p>Claude will open a merge request anyway. Leave it. Your second pass is the review. After lunch counts. The same minute does not. Cursor feeling like a pair does not remove that pass.</p>
+<p>On an ordinary afternoon your name is on the merge, you can revert it, and you can explain it without the chat. If any of the three is false, it was not ready.</p>
+<p>Four lines you can copy:</p>
+<ol>
+<li>Write the job.</li>
+<li>Assign the tool.</li>
+<li>Limit what it may touch.</li>
+<li>A person merges.</li>
+</ol>
+<p>This week, one page in the repo. The next three changes go through it. The page says who writes the spec, who reviews, and what the agent may touch. The page will be wrong the first week. Editing it is the work.</p>
+
+<h2>Write it down before you find out</h2>
+<p>Because everybody eventually does.</p>
+<p>Write to <a href="mailto:fafo@eabi.xyz">fafo@eabi.xyz</a>.</p>
+<p class="note">This is consulting on a practice. It is not safety certification, not a functional-safety assessment, and not licensed professional engineering.</p>
+</main>
+</body>
+</html>
