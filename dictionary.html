@@ -11,7 +11,8 @@
 body{font:17px/1.65 system-ui,sans-serif;color:#e8edf3;background:#101820;margin:0}
 main{max-width:1000px;margin:auto;padding:48px 24px}
 h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.12;color:#ffcb55}
-h2{margin-top:2.5rem;color:#ffcb55;border-bottom:1px solid #45515d;padding-bottom:.4rem}
+h2{margin-top:2.5rem;color:#ffcb55;border-bottom:1px solid #45515d;padding-bottom:.4rem;scroll-margin-top:9.5rem}
+h2 [id]{scroll-margin-top:9.5rem}
 h3{color:#91c8ff}
 hr{border:0;border-top:1px solid #45515d;margin:2.5rem 0}
 table{border-collapse:collapse;width:100%;font-size:.94rem}
@@ -36,6 +37,7 @@ a{color:#91c8ff}
 <a class="brand" href="index.html">eabi</a>
 <nav aria-label="Pages">
 <a href="index.html">Home</a>
+<a href="about.html">About</a>
 <a href="agentic.html">Agentic engineering</a>
 <a href="dictionary.html" aria-current="page">Dictionary</a>
 </nav>
@@ -52,7 +54,7 @@ a{color:#91c8ff}
 
 <hr>
 
-<h2>Vibe Coding</h2>
+<h2 id="vibe-coding">Vibe Coding</h2>
 <p><em>noun, verb | Software Development</em></p>
 <p>Coding with vibes.</p>
 <p>Historically, this might have described the practice of programming at or around the <a href="https://xkcd.com/323/">Ballmer Peak, as documented by XKCD #323</a>, wherein a theoretically optimal blood alcohol concentration produces extraordinary programming capabilities.</p>
@@ -61,21 +63,21 @@ a{color:#91c8ff}
 <p>Verification and validation remain optional until they suddenly become very expensive.</p>
 <p><strong>See also:</strong> FAFO, Technical Debt, Regression Testing, Production Incident.</p>
 
-<h2>Coding</h2>
+<h2 id="coding"><span id="coder">Coding</span></h2>
 <p><em>verb | General Technical Practice</em></p>
 <p>The act of writing code. Colloquially known as programming.</p>
 <p>Coding is an activity. It is not inherently a scientific or engineering discipline, although it may be employed extensively by either.</p>
 <p>Writing code makes you a coder in much the same way that writing a grocery list makes you a writer.</p>
 <p>It does not necessarily make you a novelist.</p>
 
-<h2>Programmer</h2>
+<h2 id="programmer">Programmer</h2>
 <p><em>noun | Occupational Descriptor</em></p>
 <p>One who programs.</p>
 <p>A programmer may be a high school dropout, a mechanical engineer, a computer scientist, a mathematician, an accountant, or somebody who became sufficiently annoyed with Microsoft Excel.</p>
 <p>The computer does not check your academic credentials before executing your instructions.</p>
 <p>It will, however, judge your syntax.</p>
 
-<h2>Engineer</h2>
+<h2 id="engineer">Engineer</h2>
 <p><em>noun | Professional Descriptor</em></p>
 <p>One who performs engineering work.</p>
 <p>Engineering is the systematic application of scientific, mathematical, empirical, and practical knowledge to develop solutions within a set of requirements and constraints.</p>
@@ -97,7 +99,7 @@ a{color:#91c8ff}
 <p>Preferably more than once.</p>
 <p>Preferably without catching fire.</p>
 
-<h2>Scientist</h2>
+<h2 id="scientist">Scientist</h2>
 <p><em>noun | Professional Descriptor</em></p>
 <p>One who does the science.</p>
 <p>Science is the systematic investigation of phenomena through observation, experimentation, measurement, hypothesis formation, and analysis.</p>
@@ -105,7 +107,7 @@ a{color:#91c8ff}
 <p>An engineer may subsequently take that understanding and attempt to manufacture 100,000 of them without bankrupting the company.</p>
 <p>Both are valuable activities. They are not necessarily the same activity.</p>
 
-<h2>Computer Scientist</h2>
+<h2 id="computer-scientist">Computer Scientist</h2>
 <p><em>noun | Scientific Discipline</em></p>
 <p>One who studies the science of computation.</p>
 <p>Computer science concerns itself with the fundamental principles of computation, including algorithms, computational complexity, formal languages, information theory, data structures, and the mathematical foundations of computing.</p>
@@ -114,7 +116,7 @@ a{color:#91c8ff}
 <p>The possession of a computer science degree does not automatically establish that engineering practices are being applied to a particular activity.</p>
 <p>This is an observation, not a judgement.</p>
 
-<h2>Computer Engineer</h2>
+<h2 id="computer-engineer">Computer Engineer</h2>
 <p><em>noun | Engineering Discipline</em></p>
 <p>One who applies engineering principles to computer systems, particularly computer hardware and the interface between hardware and software.</p>
 <p>Computer engineering may encompass processor architecture, digital logic, embedded systems, memory architectures, communication buses, FPGA development, and hardware-software integration.</p>
@@ -122,7 +124,7 @@ a{color:#91c8ff}
 <p>A computer engineer may also spend three days attempting to determine why a single pin refuses to change voltage.</p>
 <p>Both activities are entirely consistent with the discipline.</p>
 
-<h2>Software Engineer</h2>
+<h2 id="software-engineer">Software Engineer</h2>
 <p><em>noun | Engineering Discipline</em></p>
 <p>One who applies engineering principles to the development, operation, and maintenance of software.</p>
 <p>Software engineering is distinguished from the general act of programming by the systematic application of engineering practices to the software development lifecycle.</p>
@@ -134,14 +136,14 @@ a{color:#91c8ff}
 <p>Knowing everything is not a prerequisite.</p>
 <p>Knowing what you do not know is considerably more important.</p>
 
-<h2>Engineering Programmer</h2>
+<h2 id="engineering-programmer">Engineering Programmer</h2>
 <p><em>noun | <span class="brand">eabi</span> Occupational Descriptor</em></p>
 <p>A programmer with an engineering background or mindset who employs programming as a tool to accomplish engineering objectives.</p>
 <p>A mechanical engineer writing a numerical solver, an electrical engineer developing embedded firmware, and a controls engineer implementing a feedback controller are all examples of engineering programmers.</p>
 <p>When engineering principles are systematically applied to the software itself, the activity also constitutes software engineering.</p>
 <p>The compiler remains largely indifferent to which department issued your diploma.</p>
 
-<h2>Scientific Programmer</h2>
+<h2 id="scientific-programmer">Scientific Programmer</h2>
 <p><em>noun | Occupational Descriptor</em></p>
 <p>A programmer who employs programming to perform scientific investigation, implement mathematical concepts, conduct simulations, or analyze experimental results.</p>
 <p>The primary objective may be discovery, understanding, or demonstration rather than the development of a production-ready engineered product.</p>
@@ -150,7 +152,7 @@ a{color:#91c8ff}
 <p>Same person. Different activity.</p>
 <p>No additional diploma required.</p>
 
-<h2>Prompt Engineer</h2>
+<h2 id="prompt-engineer">Prompt Engineer</h2>
 <p><em>noun | Engineering Methodology, <span class="brand">eabi</span> Definition</em></p>
 <p>One who applies engineering to their prompts.</p>
 <p>Prompt engineering, in the engineering sense of the term, is the systematic development, evaluation, optimization, and validation of prompts intended to produce predictable and acceptable results from artificial intelligence systems.</p>
@@ -176,7 +178,7 @@ a{color:#91c8ff}
 <p>Asking it nicely across a controlled experimental matrix, measuring the results, characterizing the variability, and documenting the conclusions might be.</p>
 <p><strong>See also:</strong> Engineer, Design of Experiments, Statistical Process Control, Stochastic Systems.</p>
 
-<h2>Prompt Coder</h2>
+<h2 id="prompt-coder">Prompt Coder</h2>
 <p><em>noun | <span class="brand">eabi</span> Occupational Descriptor</em></p>
 <p>One who programs through prompts.</p>
 <p>"Hello, computer."</p>

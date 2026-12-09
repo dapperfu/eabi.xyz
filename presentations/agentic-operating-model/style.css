@@ -1,0 +1,319 @@
+html {
+  background: #0b1218;
+}
+
+body {
+  background: #101820;
+  color: #e8edf3;
+  font-family: system-ui, sans-serif;
+}
+
+section {
+  left: -150%;
+  background: #101820;
+  color: #e8edf3;
+  font-family: system-ui, sans-serif;
+  font-size: 22px;
+  line-height: 1.35;
+  padding: 32px 40px 44px;
+  transition: left 400ms linear;
+}
+
+/* Pandoc drops these when a stylesheet is passed. Without them every slide sits on the title. */
+section[aria-selected] {
+  left: 0;
+}
+
+section[aria-selected] ~ section {
+  left: 150%;
+}
+
+.view section {
+  transition: none;
+}
+
+section::after {
+  content: "eabi";
+  position: absolute;
+  right: 28px;
+  bottom: 16px;
+  font-family: Fraunces, "Iowan Old Style", Palatino, Georgia, serif;
+  font-weight: 650;
+  font-size: 16px;
+  letter-spacing: -0.03em;
+  color: #ffcb55;
+}
+
+section h1 {
+  margin: 0 0 14px;
+  font-size: 32px;
+  line-height: 1.15;
+  font-weight: 650;
+  text-align: left;
+  color: #ffcb55;
+}
+
+section h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 550;
+  text-align: left;
+  color: #d7e0ea;
+}
+
+section p {
+  margin: 0 0 12px;
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+section p.line {
+  margin: 4px 0 14px;
+  font-size: 28px;
+  line-height: 1.25;
+  color: #ffcb55;
+}
+
+section ul,
+section ol {
+  margin: 4px 0 12px 1.25em;
+  padding: 0;
+}
+
+section li {
+  margin: 0.28em 0;
+}
+
+section li > ul,
+section li > ol {
+  margin: 0.15em 0 0.15em 1.1em;
+}
+
+section strong {
+  color: #ffcb55;
+  font-weight: 650;
+}
+
+section a {
+  color: #91c8ff;
+}
+
+.brand {
+  font-family: Fraunces, "Iowan Old Style", Palatino, Georgia, serif;
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 144, "SOFT" 40, "WONK" 1;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  color: #ffcb55;
+}
+
+.hero {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero h1 {
+  font-size: 46px;
+  line-height: 1.08;
+  margin-bottom: 8px;
+}
+
+.hero h2 {
+  font-size: 28px;
+  font-weight: 500;
+  color: #d7e0ea;
+  margin-bottom: 18px;
+}
+
+.hero ol {
+  font-size: 28px;
+  margin-top: 6px;
+}
+
+.hero li {
+  margin: 0.18em 0;
+}
+
+section table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 4px 0 12px;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+section th,
+section td {
+  text-align: left;
+  vertical-align: top;
+  padding: 6px 8px;
+  border-bottom: 1px solid #40505d;
+}
+
+section th {
+  color: #91c8ff;
+  font-size: 15px;
+  font-weight: 650;
+  background: #263645;
+}
+
+section tbody tr:nth-child(even) td {
+  background: #192630;
+}
+
+.jobs {
+  height: 100%;
+}
+
+.jobs h1 {
+  margin-bottom: 8px;
+}
+
+.jobs table {
+  font-size: 16px;
+}
+
+.jobs th,
+.jobs td {
+  padding: 5px 8px;
+}
+
+.jobs td:first-child {
+  color: #ffcb55;
+  font-weight: 650;
+  width: 22%;
+}
+
+.jobs p {
+  margin: 2px 0 0;
+  font-size: 16px;
+  color: #d7e0ea;
+}
+
+aside.notes {
+  display: none !important;
+}
+
+#progress-bar {
+  height: 3px;
+  background: #ffcb55;
+  z-index: 5;
+}
+
+#speaker-notes {
+  display: none;
+  position: fixed;
+  z-index: 40;
+  left: 20px;
+  right: 20px;
+  bottom: 16px;
+  max-height: 34vh;
+  overflow: auto;
+  padding: 12px 16px 14px;
+  background: #192630;
+  color: #e8edf3;
+  border: 1px solid #ffcb55;
+  border-radius: 10px;
+  font: 16px/1.45 system-ui, sans-serif;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+#speaker-notes::before {
+  content: "Notes";
+  display: block;
+  margin-bottom: 6px;
+  color: #ffcb55;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+html.show-notes #speaker-notes {
+  display: block;
+}
+
+#speaker-notes p {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+#speaker-notes p:last-child {
+  margin-bottom: 0;
+}
+
+@media print {
+  html {
+    overflow: visible !important;
+    background: white !important;
+  }
+
+  body,
+  body.loaded {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+    background: white !important;
+    color: black !important;
+  }
+
+  section {
+    position: relative !important;
+    left: auto !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    page-break-after: always;
+    overflow: visible !important;
+    background: white !important;
+    color: black !important;
+    pointer-events: auto !important;
+  }
+
+  section::after {
+    content: none;
+  }
+
+  section h1,
+  section h2,
+  section p.line,
+  section strong,
+  .brand,
+  .jobs td:first-child {
+    color: black !important;
+  }
+
+  section th,
+  section tbody tr:nth-child(even) td {
+    background: #eee !important;
+    color: black !important;
+  }
+
+  aside.notes {
+    display: block !important;
+    margin-top: 16px;
+    padding-top: 8px;
+    border-top: 1px solid #999;
+    color: #222 !important;
+    font-size: 12pt;
+    line-height: 1.4;
+  }
+
+  aside.notes p {
+    font-size: 12pt;
+    color: #222 !important;
+  }
+
+  #speaker-notes,
+  #progress-bar {
+    display: none !important;
+  }
+}
