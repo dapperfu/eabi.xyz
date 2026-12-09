@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eabi English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:SOFT,WONK,opsz,wght@0..100,0..1,9..144,100..900&display=swap" rel="stylesheet">
+<style>
+body{font:17px/1.65 system-ui,sans-serif;color:#e8edf3;background:#101820;margin:0}
+main{max-width:1000px;margin:auto;padding:48px 24px}
+h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.12;color:#ffcb55}
+h2{margin-top:2.5rem;color:#ffcb55;border-bottom:1px solid #45515d;padding-bottom:.4rem}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+td,th{padding:12px;text-align:left;border-bottom:1px solid #40505d;vertical-align:top}
+th{background:#263645}
+tr:nth-child(even){background:#192630}
+.table-scroll{overflow-x:auto}
+a{color:#91c8ff}
+.lede{margin:0 0 1rem;font-size:clamp(1.15rem,2.4vw,1.4rem);line-height:1.35;color:#d7e0ea}
+.brand{font-family:Fraunces,"EB Garamond","Gentium Plus","Iowan Old Style",Palatino,Georgia,serif;font-optical-sizing:none;font-variation-settings:"opsz" 144,"SOFT" 40,"WONK" 1;font-weight:650;letter-spacing:-.03em}
+.site-bar{position:sticky;top:0;z-index:2;background:#101820;border-bottom:1px solid #45515d}
+.site-bar-inner{max-width:1000px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.site-bar nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+.site-bar a{color:#d7e0ea;text-decoration:none;font-weight:550}
+.site-bar a[aria-current="page"]{color:#ffcb55}
+.site-bar a.brand{font-size:1.35rem;color:#ffcb55}
+@media print{body{background:white;color:black}h1,h2,a{color:black}th,tr:nth-child(even){background:#eee}td,th{border-color:#aaa}.site-bar{position:static}main{padding:0}}
+</style>
+</head>
+<body>
+<header class="site-bar">
+<div class="site-bar-inner">
+<a class="brand" href="index.html">eabi</a>
+<nav aria-label="Pages">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="agentic.html">Agentic engineering</a>
+<a href="srs-bsns.html">srs bsns</a>
+<a href="dictionary.html">Dictionary</a>
+<a href="english.html" aria-current="page">English</a>
+<a href="lehrmeister.html">Lehrmeister</a>
+<a href="git.html">Git</a>
+</nav>
+</div>
+</header>
+<main>
+<h1><span class="brand">eabi</span> English</h1>
+<p class="lede">Our first computer language was English.</p>
+<p>The machine was asked, in sentences, to do a thing. The dialects came later. Some of them kept the grammar. One of them threw it out and called the result portable.</p>
+
+<h2>The dialects</h2>
+<p>HyperTalk still looked like sentences: a stack of cards, a button, a field, and an instruction the machine would obey. TI-BASIC kept the English keywords and moved them onto a calculator. MATLAB stayed close enough to a sentence that a matrix could be asked a question. Java and PHP were English with a compiler's patience. C stopped pretending.</p>
+<p>Who learned which dialect, and when, is on the <a href="about.html">about</a> page.</p>
+
+<h2>Adjectives and nouns</h2>
+<p><span class="brand">eabi</span> is specific about adjectives and nouns. An adjective is a constraint. A noun is who, or what, the constraint lands on. Move one and you have named a different job.</p>
+<p>The words live in the <a href="dictionary.html">dictionary</a>. They are descriptors, not pigeonholes. They describe the work. They do not rank the person doing it.</p>
+<p>This page leans on <a href="dictionary.html#vibe-coding">vibe coding</a>, <a href="dictionary.html#coding">coding</a>, <a href="dictionary.html#coder">coder</a>, <a href="dictionary.html#engineer">engineer</a>, <a href="dictionary.html#software-engineer">software engineer</a>, <a href="dictionary.html#prompt-engineer">prompt engineer</a>, <a href="dictionary.html#prompt-coder">prompt coder</a>, <a href="dictionary.html#agentic">agentic</a>, and <a href="dictionary.html#script-kiddy">script kiddy</a>.</p>
+
+<h2>The royal order</h2>
+<p>For kingly correctness, and for specificity, the adjectives sit in the royal order: opinion, size, age, shape, colour, origin, material, purpose, then the noun.</p>
+<p>A competent large old rectangular grey Scottish steel functional-safety software engineer is one person, fully specified, and already late for the meeting.</p>
+<p>Move one word and the billet changes. The hyphen is load-bearing. So is the order.</p>
+
+<h2>A vibe coder is a noun</h2>
+<p>A vibe coder is a person. <a href="dictionary.html#vibe-coding">Coding with vibes</a> is the activity. They are not the same word.</p>
+<p>A vibe coder may be coding with vibes. Someone coding with vibes may be a <a href="dictionary.html#prompt-coder">prompt coder</a>, an <a href="dictionary.html#engineer">engineer</a>, or a person who has not yet read the diff. The participle does not get to become the person.</p>
+
+<h2>Same words, different billets</h2>
+<div class="table-scroll">
+<table>
+<thead>
+<tr><th>Phrase</th><th>The work</th></tr>
+</thead>
+<tbody>
+<tr><td>functional-safety software engineer</td><td>Owns the requirement, the hazard, and the evidence.</td></tr>
+<tr><td>functional-safety coder</td><td>Writes the implementation of someone else's safety requirement.</td></tr>
+<tr><td>software functional-safety engineer</td><td>The software is the specialty. Functional safety is the constraint.</td></tr>
+<tr><td>functional software-safety engineer</td><td>Worried about the software being safe, which is a different sentence.</td></tr>
+<tr><td>functional-safety software programmer</td><td>Writes the program. The safety case is a document they have heard of.</td></tr>
+<tr><td>safety-functional software coder</td><td>The function runs. The trace does not.</td></tr>
+</tbody>
+</table>
+</div>
+<p>A functional-safety software engineer and a functional-safety coder can share a repo, a build, and a Tuesday. One of them can show the requirement was met. The other can show the file was saved.</p>
+
+<h2>The other arguments</h2>
+<p>A <a href="dictionary.html#prompt-engineer">prompt engineer</a> applies engineering to the prompt. A <a href="dictionary.html#prompt-coder">prompt coder</a> says hello to the computer and gets code back. Putting "you are a world-class software engineer" at the front of the sentence qualifies neither party.</p>
+<p><a href="dictionary.html#agentic">Agentic</a> is an adjective for a tool that acts across more than one step. A <a href="dictionary.html#script-kiddy">script kiddy</a> is a noun for a change nobody can explain. An agentic script kiddy is a faster way to leave the diff unread.</p>
+<p>A <a href="dictionary.html#computer-scientist">computer scientist</a> studies computation. A <a href="dictionary.html#software-engineer">software engineer</a> has to show the software meets a requirement more than once, preferably without catching fire. The same person may be both before lunch. The words still name different work.</p>
+</main>
+</body>
+</html>
