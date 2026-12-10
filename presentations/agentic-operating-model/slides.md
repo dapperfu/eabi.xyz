@@ -10,7 +10,7 @@ header-includes:
 
 <!--
 Rebuild from this directory:
-pandoc slides.md -t dzslides -s -o slides.html --embed-resources --css=style.css -A notes.js
+pandoc slides.md -t dzslides -s -o slides.html --embed-resources --css=style.css -A notes.js -A bbclone.html
 -->
 
 ## as an operating model
