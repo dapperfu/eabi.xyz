@@ -1,0 +1,32 @@
+'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const presets = {
+    default: ['self-certified','senior','agile','analytical','AI-assisted','experimental','evidence-driven'],
+    systems: ['university-trained','industrially-experienced','multidisciplinary','model-based','analytical','evidence-driven','safety-conscious'],
+    software: ['self-certified','agile','full-stack','cloud-native','AI-powered','enterprise-grade','senior'],
+    fafoe: ['unlicensed','university-trained','experimental','scientific','independent','evidence-driven','accountable']
+  };
+  let words = [...presets.default];
+  const fact = [1,1,2,6,24,120,720,5040];
+  function canonical(a) { return [...a].sort(); }
+  function rank(a) { const pool=canonical(a); let r=0; a.forEach((x,i)=>{const j=pool.indexOf(x);r+=j*fact[a.length-i-1];pool.splice(j,1);});return r; }
+  function unrank(a,r) {const pool=canonical(a),result=[];while(pool.length){const f=fact[pool.length-1],i=Math.floor(r/f);result.push(pool.splice(i,1)[0]);r%=f;}return result;}
+  const feedback = s => { $('feedback').textContent=s; };
+  function valid(a,noun) {return noun.length>0 && a.every(x=>x.length>0) && new Set(a.map(x=>x.toLowerCase())).size===7;}
+  function state(){const a=words.map(w=>w.trim()),noun=$('noun').value.trim();return {a,noun,ok:valid(a,noun)};}
+  function update(){const {a,noun,ok}=state();const prompt=[...a,noun].filter(Boolean).join(' ');$('seed').value=prompt;$('sentence').textContent=`I am ${$('article').value?$('article').value+' ':''}${a.filter(Boolean).join(', ')}${noun?' '+noun:''}.`;$('count').textContent=ok?'5,040':'Invalid';$('rank').textContent=ok?String(rank(a)):'N/A';if(ok)$('permutation').value=String(rank(a));['apply','random','copy','download-json','download-csv'].forEach(id=>{$(id).disabled=!ok;});feedback(ok?'':'Enter a noun and seven distinct, nonempty adjectives.');}
+  function render(){const list=$('adjectives');list.replaceChildren();words.forEach((word,i)=>{const li=document.createElement('li');const num=document.createElement('span');num.textContent=String(i+1)+'.';const inp=document.createElement('input');inp.value=word;inp.id=`adjective-${i+1}`;inp.setAttribute('aria-label',`Adjective ${i+1}`);inp.addEventListener('input',()=>{words[i]=inp.value;update();});li.append(num,inp);[-1,1].forEach(delta=>{const btn=document.createElement('button');btn.type='button';btn.textContent=delta<0?'↑':'↓';btn.setAttribute('aria-label',`Move adjective ${i+1} ${delta<0?'up':'down'}`);btn.disabled=i+delta<0||i+delta>=words.length;btn.addEventListener('click',()=>{[words[i],words[i+delta]]=[words[i+delta],words[i]];render();const next=$(`adjective-${i+delta+1}`);next.focus();});li.append(btn);});list.append(li);});update();}
+  function load(name){words=[...presets[name]];$('noun').value='engineer';$('article').value=name==='fafoe'?'an':'a';render();}
+  document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{load(b.dataset.preset);$('generator').scrollIntoView();$('noun').focus({preventScroll:true});}));
+  $('reset').addEventListener('click',()=>load('default'));$('noun').addEventListener('input',update);$('article').addEventListener('change',update);
+  $('apply').addEventListener('click',()=>{const {a,ok}=state(),r=Number($('permutation').value);if(!ok||$('permutation').value===''||!Number.isInteger(r)||r<0||r>=5040){feedback('Choose an integer from 0 to 5039.');return;}words=unrank(a,r);render();});
+  $('random').addEventListener('click',()=>{const {a,ok}=state();if(ok){words=unrank(a,Math.floor(Math.random()*5040));render();}});
+  $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('seed').value);feedback('Prompt copied.');}catch{const x=$('seed');x.focus();x.select();let copied=false;try{copied=document.execCommand('copy');}catch{}feedback(copied?'Prompt copied.':'Prompt selected. Press Ctrl+C or Command+C to copy.');}});
+  function save(name,content,type){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+  $('download-json').addEventListener('click',()=>{const {a,noun,ok}=state();if(!ok)return;save('7+1-seed.json',JSON.stringify({schema_version:1,enumeration:'lexicographic-utf16-v1',noun,canonical_adjective_set:canonical(a),ordered_adjectives:a,permutation_id:rank(a),canonical_prompt:[...a,noun].join(' '),rewrite_prompt:false},null,2)+'\n','application/json');feedback('JSON export requested.');});
+  function cell(s){s=String(s);if(/^[\s]*[=+@-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
+  $('download-csv').addEventListener('click',()=>{const {a,noun,ok}=state();if(!ok)return;const rows=['permutation_id,adjective_1,adjective_2,adjective_3,adjective_4,adjective_5,adjective_6,adjective_7,noun,canonical_prompt'];for(let r=0;r<5040;r++){const p=unrank(a,r);rows.push([r,...p,noun,[...p,noun].join(' ')].map(cell).join(','));}save('7+1-permutations.csv',rows.join('\r\n')+'\r\n','text/csv;charset=utf-8');feedback('CSV export requested: 5,040 permutations. Formula-like cells are escaped for spreadsheet safety.');});
+  document.querySelectorAll('.triangle').forEach((tri,i)=>{const names=tri.dataset.labels.split('|');const initial=tri.dataset.values.split(',').map(Number);const holder=tri.querySelector('.triangle-controls');const sliders=[],values=[];const a0=initial[0],b0=100*initial[1]/(100-a0);const ranges=[['First vertex emphasis',a0],['Remaining emphasis toward '+names[1],b0]];ranges.forEach(([name,v],j)=>{const lab=document.createElement('label'),inp=document.createElement('input');inp.type='range';inp.min='0';inp.max='100';inp.step='1';inp.value=String(Math.round(v));inp.id=`triangle-${i}-${j}`;lab.htmlFor=inp.id;lab.textContent=name;holder.append(lab,inp);sliders.push(inp);inp.addEventListener('input',refresh);});names.forEach(n=>{const row=document.createElement('div'),key=document.createElement('span'),val=document.createElement('strong');row.className='statline';key.textContent=n;row.append(key,val);holder.append(row);values.push(val);});function refresh(){const a=Number(sliders[0].value),b=(100-a)*Number(sliders[1].value)/100,c=100-a-b;const w=[a,b,c];values.forEach((v,j)=>v.textContent=w[j].toFixed(2)+'%');const point=tri.querySelector('.point');point.setAttribute('cx',String((160*a+24*b+296*c)/100));point.setAttribute('cy',String((24*a+230*b+230*c)/100));}refresh();});
+  render();
+})();
