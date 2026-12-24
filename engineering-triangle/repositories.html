@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Repository architecture | Engineering Triangle</title><link rel="stylesheet" href="style.css"></head><body><header><nav aria-label="Main navigation"><a class="brand" href="index.html">Engineering Triangle</a><a href="index.html">Overview</a><a href="disciplines.html">Engineering disciplines</a><a href="repositories.html" class="active" aria-current="page">Repository architecture</a><a href="v-model.html">The recursive V-Model</a><a href="traceability.html">Traceability and verification</a><a href="assurance.html">Safety assurance</a><a href="implementation.html">Agentic implementation</a></nav></header><main><article><div class="eyebrow">Agentic safety-critical engineering / 03</div><h1>Repository architecture</h1><p>Each role owns one repository and consumes the other two as read-only Git submodules.</p><div class="grid"><div class="tile"><h3>project-reqs</h3><pre>requirements/
+hazards/
+interfaces/
+dev/  # R/O
+tests/  # R/O
+AGENTS.md
+change_requests/
+traceability/</pre></div><div class="tile"><h3>project-tests</h3><pre>verification_plans/
+tests/
+evidence/
+reqs/  # R/O
+dev/  # R/O
+AGENTS.md
+change_requests/
+traceability/</pre></div><div class="tile"><h3>project-dev</h3><pre>architecture/
+src/
+models/
+build/
+reqs/  # R/O
+tests/  # R/O
+AGENTS.md
+change_requests/
+traceability/</pre></div></div><h2>Permission matrix</h2><table><tr><th>Operation</th><th>RE</th><th>TE</th><th>DE</th></tr><tr><td>Read all artifacts</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td>Modify requirements</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td>Modify tests</td><td>No</td><td>Yes</td><td>No</td></tr><tr><td>Modify implementation</td><td>No</td><td>No</td><td>Yes</td></tr><tr><td>Execute tests / submit change requests</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td>Overwrite historical evidence</td><td>No</td><td>No</td><td>No</td></tr></table><h2>Enforcement</h2><p>Git submodules are not inherently read-only. Use isolated execution environments, read-only mounts, scoped credentials, protected branches and controlled CI. Do not recursively initialize mutually referencing submodules. Assemble exact revisions using an authoritative baseline manifest rather than requiring circular commit hashes.</p></article><div class="pager"><a href="disciplines.html">← Engineering disciplines</a><a href="v-model.html">The recursive V-Model →</a></div></main><footer>Engineering Triangle · Proposed methodology · eabi.xyz</footer></body></html>

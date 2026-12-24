@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Traceability and verification | Engineering Triangle</title><link rel="stylesheet" href="style.css"></head><body><header><nav aria-label="Main navigation"><a class="brand" href="index.html">Engineering Triangle</a><a href="index.html">Overview</a><a href="disciplines.html">Engineering disciplines</a><a href="repositories.html">Repository architecture</a><a href="v-model.html">The recursive V-Model</a><a href="traceability.html" class="active" aria-current="page">Traceability and verification</a><a href="assurance.html">Safety assurance</a><a href="implementation.html">Agentic implementation</a></nav></header><main><article><div class="eyebrow">Agentic safety-critical engineering / 05</div><h1>Traceability and verification</h1><p>Traceability is a version-controlled relationship between identifiable artifacts, not simply a hyperlink. Record source, destination, revision, relationship type and baseline.</p><div class="formula">SG-001 → FSR-014 → TSR-027 → SWR-042</div><div class="grid"><div class="tile">SWR-042 → DES-042 → IMP-042</div><div class="tile">SWR-042 → TC-042 → Evidence</div></div><h2>Requirement</h2><pre>id: SWR-042
+asil: D
+parent: TSR-027
+shall: Command zero propulsion torque within 10 ms
+       of detecting sensor disagreement above 5%.
+verification: [requirements_based_test, timing_analysis, fault_injection]</pre><h2>Implementation</h2><pre>/* @requirement SWR-042 @design DES-042 */
+void AcceleratorMonitor_Step(void)
+{
+    if (Accelerator_DisagreementDetected())
+    {
+        Torque_RequestSafeState();
+    }
+}</pre><h2>Verification</h2><pre>id: TC-SWR-042-001
+verifies: SWR-042
+environment: HIL
+stimulus: [40%, 50%]
+acceptance:
+  commanded_torque_nm: 0
+  maximum_response_time_ms: 10
+evidence: [detection_timestamp, command_timestamp, baseline]</pre><p>The example is illustrative; the code alone does not establish timing, diagnostic coverage or safe-state correctness.</p><h2>Engineering disagreement</h2><p>If HIL measures 14 ms against a 10 ms requirement, preserve the failure and open a discrepancy. RE evaluates the requirement, TE evaluates the measurement, and DE evaluates implementation. Correct the responsible artifact through an approved change request, perform impact analysis and repeat affected verification. Never weaken a test or requirement merely to obtain a pass.</p></article><div class="pager"><a href="v-model.html">← The recursive V-Model</a><a href="assurance.html">Safety assurance →</a></div></main><footer>Engineering Triangle · Proposed methodology · eabi.xyz</footer></body></html>

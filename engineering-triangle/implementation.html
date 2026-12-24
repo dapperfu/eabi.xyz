@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agentic implementation | Engineering Triangle</title><link rel="stylesheet" href="style.css"></head><body><header><nav aria-label="Main navigation"><a class="brand" href="index.html">Engineering Triangle</a><a href="index.html">Overview</a><a href="disciplines.html">Engineering disciplines</a><a href="repositories.html">Repository architecture</a><a href="v-model.html">The recursive V-Model</a><a href="traceability.html">Traceability and verification</a><a href="assurance.html">Safety assurance</a><a href="implementation.html" class="active" aria-current="page">Agentic implementation</a></nav></header><main><article><div class="eyebrow">Agentic safety-critical engineering / 07</div><h1>Agentic implementation</h1><p>One accountable human engineer can coordinate three isolated agent sessions. Each agent has write access only to its own artifacts and submits change requests to other disciplines.</p><h2>Reproducible baseline</h2><pre>baseline: ECU-2026.12.001
+repositories:
+  requirements: &lt;commit-sha&gt;
+  development: &lt;commit-sha&gt;
+  verification: &lt;commit-sha&gt;
+environment:
+  compiler: &lt;version-and-hash&gt;
+  test_runner: &lt;version-and-hash&gt;
+  simulator: &lt;version-and-hash&gt;
+  hardware: &lt;revision&gt;
+  calibration: &lt;hash&gt;
+evidence:
+  build: &lt;artifact-hash&gt;
+  verification: &lt;manifest-hash&gt;
+  traceability: &lt;report-hash&gt;
+  safety_case: &lt;reference&gt;</pre><h2>CI acceptance gates</h2><ol><li>Verify configuration and permissions.</li><li>Analyze requirements and traceability.</li><li>Build and perform static analysis.</li><li>Execute applicable unit, MIL, SIL, PIL, HIL and system verification.</li><li>Evaluate requirements and structural coverage.</li><li>Review safety analyses, anomalies and confirmation measures.</li><li>Authorize the baseline and archive immutable evidence.</li></ol><p>Agents must not control the release gate or overwrite historical evidence. The mechanism declaring success must be protected from the mechanisms attempting to achieve success.</p><h2>Conclusion</h2><p>Three disciplines. Three repositories. One controlled engineering baseline.</p><div class="formula">RE(t) + TE(t) + DE(t) = 1</div><p><strong>An agent may be autonomous within its engineering discipline. It must never be autonomous in determining the boundaries of its own correctness.</strong></p></article><div class="pager"><a href="assurance.html">← Safety assurance</a></div></main><footer>Engineering Triangle · Proposed methodology · eabi.xyz</footer></body></html>
