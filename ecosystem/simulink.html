@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulink</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:SOFT,WONK,opsz,wght@0..100,0..1,9..144,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-bar"><div class="site-bar-inner"><a class="brand" href="../index.html">eabi</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../about.html">About</a><a href="index.html" class="on">Ecosystem</a><a href="../agentic.html">Agentic engineering</a><a href="../git.html">Git</a></nav></div>
+<div class="sub-bar"><nav aria-label="Ecosystem pages"><a href="index.html">Overview</a><a href="toolchain.html">Toolchain</a><a href="emulation.html">Emulation &amp; SIL</a><a href="hardware.html">Hardware &amp; XIL</a><a href="simulink.html" aria-current="page">Simulink</a><a href="calibration.html">Calibration &amp; XCP</a><a href="debug.html">Debug &amp; reference</a><a href="tools.html">All tools</a></nav></div></header>
+<main>
+<h1>Simulink</h1><p class="lede">Model-based design front end: the Embedded Coder target and blocks that generate the code the rest of the pipeline builds.</p><div class="cards"><div class="card g-simulink" id="simulink_DEVKIT-MPC5744P-2"><div class="tag">Simulink</div>
+<h3>Simulink blockset / target</h3><p>Simulink Coder target for the DEVKIT-MPC5744P: 25 driver blocks per path (S-Function+TLC and System objects), bare-metal or FreeRTOS, XCP over CAN with generated A2L.</p>
+<dl><dt>Repo</dt><dd><code>/projects/simulink_DEVKIT-MPC5744P-2</code></dd><dt>e200 start</dt><dd>2026-12-22</dd><dt>Origin</dt><dd>2026-12-22</dd></dl>
+<div class="pills"><span class="pill" style="background:#3b4756">Model</span><span class="pill" style="background:#2f7d4f">MIL</span><span class="pill" style="background:#1f5fae">SIL</span><span class="pill" style="background:#7a4bb0">PIL</span><span class="pill" style="background:#b5452f">HIL</span></div></div><div class="card g-simulink" id="simulink_BetterPortOrder"><div class="tag">Simulink</div>
+<h3>simulink_BetterPortOrder</h3><p>Orders subsystem ports to minimize line crossings, so models stay as tidy as a German utility room.</p>
+<dl><dt>Repo</dt><dd><code>/projects/slx-rs/simulink_BetterPortOrder</code></dd><dt>e200 start</dt><dd>—</dd><dt>Origin</dt><dd>2013-07-19 (not e200-specific)</dd></dl>
+<div class="pills"><span class="pill" style="background:#3b4756">Model</span></div></div></div>
+</main>
+<footer>Start dates are the first e200 commit by us in each repo's git history, as of 2026-12-28. Forks list the upstream history separately. <a href="tools.html">All tools</a> · <a href="../index.html">eabi home</a></footer>
+<img src="https://bbclone.eabi.xyz/pixel/eabi/Simulink/pixel.png" width="1" height="1" alt="">
+</body>
+</html>

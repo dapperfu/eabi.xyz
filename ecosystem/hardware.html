@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardware &amp; XIL</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:SOFT,WONK,opsz,wght@0..100,0..1,9..144,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-bar"><div class="site-bar-inner"><a class="brand" href="../index.html">eabi</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../about.html">About</a><a href="index.html" class="on">Ecosystem</a><a href="../agentic.html">Agentic engineering</a><a href="../git.html">Git</a></nav></div>
+<div class="sub-bar"><nav aria-label="Ecosystem pages"><a href="index.html">Overview</a><a href="toolchain.html">Toolchain</a><a href="emulation.html">Emulation &amp; SIL</a><a href="hardware.html" aria-current="page">Hardware &amp; XIL</a><a href="simulink.html">Simulink</a><a href="calibration.html">Calibration &amp; XCP</a><a href="debug.html">Debug &amp; reference</a><a href="tools.html">All tools</a></nav></div></header>
+<main>
+<h1>Hardware &amp; XIL</h1><p class="lede">Get the same ELF onto real silicon and run it there: probe, flasher, and the RTOSes that run on the target.</p><div class="cards"><div class="card g-hardware" id="opensda"><div class="tag">Hardware &amp; XIL</div>
+<h3>opensda</h3><p>Pure-Rust GDB server and flash client for e200 MCUs over the on-board OpenSDA probe: OnCE debug, C55 flash, gdb-remote.</p>
+<dl><dt>Repo</dt><dd><code>/projects/opensda</code></dd><dt>e200 start</dt><dd>2026-12-03</dd><dt>Origin</dt><dd>2026-12-03</dd></dl>
+<div class="pills"><span class="pill" style="background:#7a4bb0">PIL</span><span class="pill" style="background:#b5452f">HIL</span></div></div><div class="card g-hardware" id="opensda_flasher"><div class="tag">Hardware &amp; XIL</div>
+<h3>opensda_flasher</h3><p>The 2017 predecessor: scripted flashing of MPC57xx dev kits through OpenSDA.</p>
+<dl><dt>Repo</dt><dd><code>/projects/mpc5744p/opensda_flasher</code></dd><dt>e200 start</dt><dd>2017-05-30</dd><dt>Origin</dt><dd>2017-05-30</dd></dl>
+<div class="pills"><span class="pill" style="background:#7a4bb0">PIL</span><span class="pill" style="background:#b5452f">HIL</span></div></div><div class="card g-hardware" id="trampoline-e200"><div class="tag">Hardware &amp; XIL</div>
+<h3>trampoline-e200</h3><p>Port of the Trampoline OSEK/VDX and AUTOSAR OS to the MPC5744P.</p>
+<dl><dt>Repo</dt><dd><code>/projects/trampoline-e200</code></dd><dt>e200 start</dt><dd>2026-12-07</dd><dt>Origin</dt><dd>Trampoline fork (upstream history from 2006)</dd></dl>
+<div class="pills"><span class="pill" style="background:#7a4bb0">PIL</span><span class="pill" style="background:#b5452f">HIL</span></div></div><div class="card g-hardware" id="OxideRTOS"><div class="tag">Hardware &amp; XIL</div>
+<h3>OxideRTOS</h3><p>A hard real-time RTOS in Rust, running on the DEVKIT and traced to StrictDoc requirements.</p>
+<dl><dt>Repo</dt><dd><code>/projects/OxideRTOS</code> · <a href="https://dapperfu.github.io/OxideRTOS/">site</a></dd><dt>e200 start</dt><dd>2026-12-06</dd><dt>Origin</dt><dd>2026-12-06</dd></dl>
+<div class="pills"><span class="pill" style="background:#1f5fae">SIL</span><span class="pill" style="background:#7a4bb0">PIL</span><span class="pill" style="background:#b5452f">HIL</span></div></div><div class="card g-hardware" id="DEVKIT-MPC5748G-Examples"><div class="tag">Hardware &amp; XIL</div>
+<h3>DEVKIT-MPC5748G-Examples</h3><p>Examples for the sibling MPC5748G (e200z4/z2 gateway) dev kit.</p>
+<dl><dt>Repo</dt><dd><code>/projects/DEVKIT-MPC5748G-Examples</code></dd><dt>e200 start</dt><dd>2018-03-21</dd><dt>Origin</dt><dd>2018-03-21</dd></dl>
+<div class="pills"><span class="pill" style="background:#7a4bb0">PIL</span><span class="pill" style="background:#b5452f">HIL</span></div></div></div>
+</main>
+<footer>Start dates are the first e200 commit by us in each repo's git history, as of 2026-12-28. Forks list the upstream history separately. <a href="tools.html">All tools</a> · <a href="../index.html">eabi home</a></footer>
+<img src="https://bbclone.eabi.xyz/pixel/eabi/Hardware%20%26%20XIL/pixel.png" width="1" height="1" alt="">
+</body>
+</html>

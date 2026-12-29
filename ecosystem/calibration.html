@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calibration &amp; XCP</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:SOFT,WONK,opsz,wght@0..100,0..1,9..144,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-bar"><div class="site-bar-inner"><a class="brand" href="../index.html">eabi</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../about.html">About</a><a href="index.html" class="on">Ecosystem</a><a href="../agentic.html">Agentic engineering</a><a href="../git.html">Git</a></nav></div>
+<div class="sub-bar"><nav aria-label="Ecosystem pages"><a href="index.html">Overview</a><a href="toolchain.html">Toolchain</a><a href="emulation.html">Emulation &amp; SIL</a><a href="hardware.html">Hardware &amp; XIL</a><a href="simulink.html">Simulink</a><a href="calibration.html" aria-current="page">Calibration &amp; XCP</a><a href="debug.html">Debug &amp; reference</a><a href="tools.html">All tools</a></nav></div></header>
+<main>
+<h1>Calibration &amp; XCP</h1><p class="lede">Measure and tune a running controller by name, in QEMU or on the bench, with one A2L.</p><div class="cards"><div class="card g-calibration" id="xcp-tools-rs"><div class="tag">Calibration &amp; XCP</div>
+<h3>xcp-tools</h3><p>A small C XCP server for the firmware and Rust PC tools that talk to it. Annotate a variable, build, then plot or tune it over serial, TCP or CAN.</p>
+<dl><dt>Repo</dt><dd><code>/projects/xcp-tools-rs</code></dd><dt>e200 start</dt><dd>2026-12-05</dd><dt>Origin</dt><dd>2026-12-05</dd></dl>
+<div class="pills"><span class="pill" style="background:#1f5fae">SIL</span><span class="pill" style="background:#7a4bb0">PIL</span><span class="pill" style="background:#b5452f">HIL</span></div></div><div class="card g-calibration" id="ElfGrinder"><div class="tag">Calibration &amp; XCP</div>
+<h3>ElfGrinder</h3><p>Lite ELF calibration editor in Rust/egui. Opens ELF+A2L, edits every XCP-exposed parameter, exports patched ELF, Intel HEX, S19, A2L and DCM, with a diff report.</p>
+<dl><dt>Repo</dt><dd><code>/projects/ElfGrinder</code></dd><dt>e200 start</dt><dd>2026-12-23</dd><dt>Origin</dt><dd>2017-07-12 (rewritten in Rust 2026-12-23)</dd></dl>
+<div class="pills"><span class="pill" style="background:#1f5fae">SIL</span><span class="pill" style="background:#7a4bb0">PIL</span><span class="pill" style="background:#b5452f">HIL</span></div></div></div>
+</main>
+<footer>Start dates are the first e200 commit by us in each repo's git history, as of 2026-12-28. Forks list the upstream history separately. <a href="tools.html">All tools</a> · <a href="../index.html">eabi home</a></footer>
+<img src="https://bbclone.eabi.xyz/pixel/eabi/Calibration%20%26%20XCP/pixel.png" width="1" height="1" alt="">
+</body>
+</html>

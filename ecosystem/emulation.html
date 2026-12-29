@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emulation &amp; SIL</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:SOFT,WONK,opsz,wght@0..100,0..1,9..144,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-bar"><div class="site-bar-inner"><a class="brand" href="../index.html">eabi</a>
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../about.html">About</a><a href="index.html" class="on">Ecosystem</a><a href="../agentic.html">Agentic engineering</a><a href="../git.html">Git</a></nav></div>
+<div class="sub-bar"><nav aria-label="Ecosystem pages"><a href="index.html">Overview</a><a href="toolchain.html">Toolchain</a><a href="emulation.html" aria-current="page">Emulation &amp; SIL</a><a href="hardware.html">Hardware &amp; XIL</a><a href="simulink.html">Simulink</a><a href="calibration.html">Calibration &amp; XCP</a><a href="debug.html">Debug &amp; reference</a><a href="tools.html">All tools</a></nav></div></header>
+<main>
+<h1>Emulation &amp; SIL</h1><p class="lede">Run the target ELF without the board: an e200 QEMU fork, a bench-style SIL client, and a desktop view of the dev kit.</p><div class="cards"><div class="card g-emulation" id="qemu-powerpc-e200-eabi"><div class="tag">Emulation &amp; SIL</div>
+<h3>qemu (e200)</h3><p>QEMU fork emulating e200 cores (Book E and VLE) and the DEVKIT-MPC5744P board, so the firmware you would flash runs without the board. Hosts the SIL bridge.</p>
+<dl><dt>Repo</dt><dd><code>/projects/qemu/qemu-powerpc-e200-eabi</code></dd><dt>e200 start</dt><dd>2026-12-03</dd><dt>Origin</dt><dd>QEMU fork (upstream history from 2003)</dd></dl>
+<div class="pills"><span class="pill" style="background:#1f5fae">SIL</span><span class="pill" style="background:#7a4bb0">PIL</span></div></div><div class="card g-emulation" id="qemu-eabivle-sil"><div class="tag">Emulation &amp; SIL</div>
+<h3>qemu-sil</h3><p>Host-side lab client for the QEMU SIL bridge. Treats the emulated board like bench equipment: drive and sample nets, inject faults, capture signals, run YAML test scenarios.</p>
+<dl><dt>Repo</dt><dd><code>/projects/qemu/qemu-eabivle-sil</code></dd><dt>e200 start</dt><dd>2026-12-08</dd><dt>Origin</dt><dd>2026-12-08</dd></dl>
+<div class="pills"><span class="pill" style="background:#1f5fae">SIL</span></div></div><div class="card g-emulation" id="DEVKIT-MPC5744P-SIL"><div class="tag">Emulation &amp; SIL</div>
+<h3>dekit-sil</h3><p>Rust desktop view of the DEVKIT-MPC5744P. Load the ELF, then turn the pot, press SW1/SW2, watch the RGB LED, and exchange FlexCAN frames with SocketCAN.</p>
+<dl><dt>Repo</dt><dd><code>/projects/qemu/DEVKIT-MPC5744P-SIL</code></dd><dt>e200 start</dt><dd>2026-12-16</dd><dt>Origin</dt><dd>2026-12-16</dd></dl>
+<div class="pills"><span class="pill" style="background:#1f5fae">SIL</span></div></div></div>
+</main>
+<footer>Start dates are the first e200 commit by us in each repo's git history, as of 2026-12-28. Forks list the upstream history separately. <a href="tools.html">All tools</a> · <a href="../index.html">eabi home</a></footer>
+<img src="https://bbclone.eabi.xyz/pixel/eabi/Emulation%20%26%20SIL/pixel.png" width="1" height="1" alt="">
+</body>
+</html>
